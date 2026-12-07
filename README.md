@@ -16,12 +16,12 @@ Dock para **OBS Studio** que encuentra los filtros de shader de mis repos (obs-l
 
 Dos pestañas: **Efectos** (secuencias y efectos continuos) y **Geometría** (3D Effect y Perspectiva). Cada una muestra cuántos filtros tiene y el dock recuerda la última que abriste.
 
-- **Secuencias** (cañón, sangre, túnel, dimensión, teletransportador, títulos voladores):
+- **Secuencias** (cañón, sangre, túnel, dimensión, teletransportador, títulos voladores, trazo de luz, hongo):
   - ▶ **Iniciar**: apaga el bucle y corre la secuencia una vez, en la duración del filtro. El mismo botón la detiene.
   - ⏮ **Al principio** y ⏭ **Al final**: llevan el Progreso a 0 o a 100.
   - Una barra para mover el Progreso a mano, y la casilla **Bucle**.
-- **Efectos continuos** (liquid glass, glitch, títulos con siluetas): interruptor para encender y apagar.
-- **Transiciones** (emblema): no aparecen, porque son stingers y no filtros.
+- **Efectos continuos** (liquid glass, glitch, Gargantúa, lluvia digital, caja de voz, títulos con siluetas): interruptor para encender y apagar.
+- **Transiciones** (emblema, y las transiciones de sangre y de hongo): no aparecen, porque son stingers y no filtros.
 - **3D Effect** (el filtro [3D Effect](https://github.com/exeldro/obs-3d-effect) de Exeldro): un pad para girarlo con el mouse. El pad muestra la imagen de la fuente tal como sale al aire, ya girada, y se actualiza mientras arrastras; la tarjeta chica de la esquina indica la orientación.
   - Arrastrar gira en X/Y; con **Shift** gira en Z; con **Ctrl** lo mueve; la rueda lo acerca o aleja (posición Z).
   - Doble clic o el botón ↺ lo regresan a 0. Con el pad enfocado, las flechas giran de 5° en 5°.
@@ -89,22 +89,74 @@ Falta probarlos en una Mac; si algo se ve distinto ahí, abre un issue.
 
 ## English
 
-> **Prefer a plugin?** [Shader Dock](https://github.com/hjmeneses/shader-dock) is the native version of this dock: installed as a plugin, no WebSocket or password, follows the OBS theme, and also drives [3D Effect 2](https://github.com/hjmeneses/obs-3d-effect), BFX 3D Rotation and [Light Trace](https://github.com/hjmeneses/light-trace). This browser dock keeps working and reads the same shader list.
+A dock for **OBS Studio** that finds the shader filters from my repos (obs-loving-spies, obs-retro-tv, obs-kr36, obs-liquid-glass, obs-modern-tv) in all your scenes and sources (or only in the live scene), and gives you controls for each one without opening the filter's properties.
 
-A custom browser dock for **OBS Studio** that scans every scene and source for shader filters from my repos and gives each one controls, split into two tabs, **Effects** and **Geometry**:
+> **Prefer a plugin?** [Shader Dock](https://github.com/hjmeneses/shader-dock) is the native version of this dock: it installs as a plugin, needs no WebSocket or password, takes its colours from the OBS theme and also drives [3D Effect 2](https://github.com/hjmeneses/obs-3d-effect), BFX 3D Rotation and [Light Trace](https://github.com/hjmeneses/light-trace). This browser dock keeps working and reads the same shader list.
 
-- **Sequences**: play once over the filter's duration (stops the loop), jump to start or end, scrub the progress bar, toggle loop.
-- **Continuous effects**: on/off switch.
-- **Transitions** (stingers) are not listed.
-- **3D Effect** (Exeldro's [3D Effect](https://github.com/exeldro/obs-3d-effect) filter): a pad to rotate it with the mouse. Drag rotates X/Y, **Shift** rotates Z, **Ctrl** moves it, the wheel changes Z position; double-click or ↺ resets it. Changes made with the filter's sliders in OBS show up in the pad. The pad shows the source as it goes on air (already rotated), refreshed while you drag; the small card in the corner shows the orientation.
-- **Live scene only**: lists just the filters in the program scene, including its groups and nested scenes (and the preview scene in Studio Mode). If the scene has none in that tab, everything is shown. With it off, live sources go first, marked red; preview sources are marked blue.
-- **Perspective** (`shaders/en/perspective.shader`): corner pin, like Distort / Perspective in Photoshop. The dock shows the source image with four anchors: drag a corner freely, **Shift**-drag for perspective (the neighbouring corner mirrors it), drag inside or **Alt** to move everything, double-click or ↺ to reset. Anything outside the source bounds is clipped.
+### What it does
 
-The UI is available in Spanish and English (ES/EN selector; the first time it follows the system language), and it recognizes both the Spanish shaders and their English versions from each repo's `en/` folder.
+Two tabs: **Effects** (sequences and continuous effects) and **Geometry** (3D Effect and Perspective). Each one shows how many filters it has, and the dock remembers the last one you opened.
 
-Install: enable the WebSocket server in OBS (**Tools → WebSocket Server Settings**), then add `file:///…/obs-shader-dock/index.html` under **View → Docks → Custom Browser Docks**. On first launch it asks for host, port and password; with *Remember* checked they are saved in the dock's local storage (plain text, local profile only). No web server, no internet, no dependencies.
+- **Sequences** (gun barrel, blood, tunnel, dimension, teleporter, flying titles, light trace, fungus):
+  - ▶ **Play**: turns the loop off and runs the sequence once, over the filter's duration. The same button stops it.
+  - ⏮ **Go to start** and ⏭ **Go to end**: take the Progress to 0 or 100.
+  - A bar to move the Progress by hand, and the **Loop** box.
+- **Continuous effects** (liquid glass, glitch, Gargantua, digital rain, voice box, silhouette titles): a switch to turn them on and off.
+- **Transitions** (emblem, blood and fungus transitions): not listed, because they are stingers, not filters.
+- **3D Effect** (Exeldro's [3D Effect](https://github.com/exeldro/obs-3d-effect) filter): a pad to rotate it with the mouse. The pad shows the source image as it goes on air, already rotated, and updates while you drag; the small card in the corner shows the orientation.
+  - Dragging rotates on X/Y; with **Shift** it rotates on Z; with **Ctrl** it moves; the wheel brings it closer or farther (Z position).
+  - Double-click or the ↺ button resets it to 0. With the pad focused, the arrow keys rotate in 5° steps.
+  - If you move the filter's sliders in OBS, the pad catches up.
+- **Perspective** (`shaders/en/perspective.shader`, or `shaders/perspectiva.shader` in Spanish): puts each corner of the image wherever you want, like Distort and Perspective in Photoshop. The dock shows the source image with four anchors:
+  - Dragging a corner moves it freely.
+  - **Shift** + drag: perspective. The corner moves along one axis and its neighbour on the same side moves in mirror.
+  - Dragging inside (or with **Alt**) moves everything; double-click or ↺ puts it back in place.
+  - The image updates when you let go. Whatever goes past the source bounds is clipped, because the filter draws at the size of the source.
+- The list refreshes by itself when you add, remove or rename filters, sources or scenes. If you change the `.shader` file of a filter, use the refresh button.
+- **Show other shaders** includes *User-defined shader* filters that are not from these repos.
+- **Live scene only** shows only the filters of the scene on air: those of the scene, its sources, its groups and the nested scenes inside it, at any depth (hidden sources count). In Studio Mode it also includes the preview scene. If the scene has no filters in that tab, all of them are shown. The list changes by itself when you switch scenes.
+- With that switch off, the sources of the live scene come first, marked in red (**Live**); those of the preview, in blue.
+- **Language**: Spanish or English with the ES/EN selector (the first time it follows the system language). It recognizes both the Spanish shaders and their English versions from each repo's `en/` folder.
 
-To support another shader, add it to shader-dock's `data/shaders.json`, the single source of truth of the catalog. Don't edit `shaders.js` here: the **Catalog Sync** workflow regenerates it from that list, and every shader pack fails its **Catalog** check if it ships a `.shader` missing from the list (exceptions go in the pack's `.catalog-ignore`).
+### Installation
+
+1. In OBS: **Tools → WebSocket Server Settings**. Turn the server on and copy the port and the password.
+2. Download or clone this repo.
+3. **View → Docks → Custom Browser Docks**. Give it a name and paste the path to `index.html` as the URL:
+   ```
+   file:///C:/Users/your-user/obs-shader-dock/index.html
+   ```
+4. The first time it asks for host, port and password. With **Remember in this dock** checked they are saved in the dock and next time it connects by itself. The gear lets you change or forget them.
+
+It needs no web server or internet: it is a local file with no dependencies.
+
+#### Optional: data in the URL
+
+`index.html?port=4455&password=...` connects with those details without asking. Useful if you prefer to keep them in OBS's dock settings instead of the browser storage.
+
+### Security
+
+- With **Remember**, the password is stored in plain text in the local storage of OBS's browser, inside your user profile. For a WebSocket server that only listens on your PC that is reasonable; if you are not comfortable with it, uncheck **Remember** and it will ask on every start.
+- The dock only talks to the OBS on the host you configure; it makes no requests to any other site.
+
+### Adding a new shader
+
+The catalog lives in [shader-dock](https://github.com/hjmeneses/shader-dock): add the shader to its `data/shaders.json` (file name, label, type `sequence`, `continuous`, `stinger` or `corners` and, for sequences, the default duration). **Do not edit `shaders.js` here:** it is generated from that list.
+
+- The **Catalog Sync** workflow regenerates `shaders.js` and pushes it: daily, by hand from *Actions*, or right away if shader-dock has the `CATALOG_DISPATCH_TOKEN` secret. Locally: `node ../shader-dock/tools/shaders-js.mjs ../shader-dock/data/shaders.json shaders.js`.
+- Every shader pack (and this repo, for its perspective shader) runs the **Catalog** workflow, which fails if it has a `.shader` that is not on the list. Those that should not show up in the dock go in the pack's `.catalog-ignore`. Add the entry to the catalog first, then push the shader to the pack.
+
+### Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The dock: styles and structure |
+| `dock.js` | Filter search, controls and connection |
+| `obsws.js` | Minimal obs-websocket 5 client (no dependencies) |
+| `i18n.js` | Spanish and English text |
+| `shaders.js` | List of known shaders, generated from `shader-dock/data/shaders.json` |
+
+Requires OBS 28 or later (built-in obs-websocket 5) and the [obs-shaderfilter](https://github.com/exeldro/obs-shaderfilter) plugin.
 
 ### macOS and Linux
 
