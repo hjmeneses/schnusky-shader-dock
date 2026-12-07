@@ -1,8 +1,8 @@
-# obs-shader-dock
+# Schnusky Shader Dock for OBS
 
 *A browser dock for OBS that finds your shader filters and gives each one play / start / end controls.*
 
-Dock para **OBS Studio** que encuentra los filtros de shader de mis repos (obs-loving-spies, obs-retro-tv, obs-kr36, obs-liquid-glass, obs-modern-tv) en todas tus escenas y fuentes (o solo en la escena en vivo), y te da controles para cada uno sin abrir las propiedades del filtro.
+Dock para **OBS Studio** que encuentra los filtros de shader de mis repos (schnusky-loving-spies, schnusky-retro-tv, schnusky-kr36, schnusky-liquid-glass, schnusky-modern-tv) en todas tus escenas y fuentes (o solo en la escena en vivo), y te da controles para cada uno sin abrir las propiedades del filtro.
 
 > **¿Prefieres un plugin?** [Shader Dock](https://github.com/hjmeneses/shader-dock) es la versión nativa de este dock: se instala como plugin, no necesita WebSocket ni contraseña, toma los colores del tema de OBS y además controla [3D Effect 2](https://github.com/hjmeneses/obs-3d-effect), BFX 3D Rotation y [Light Trace](https://github.com/hjmeneses/light-trace). Este dock de navegador sigue funcionando y lee la misma lista de shaders.
 
@@ -43,7 +43,7 @@ Dos pestañas: **Efectos** (secuencias y efectos continuos) y **Geometría** (3D
 2. Descarga o clona este repo.
 3. **Ver → Docks → Docks de navegador personalizados**. Ponle un nombre y en la URL pega la ruta del `index.html`:
    ```
-   file:///C:/Users/tu-usuario/obs-shader-dock/index.html
+   file:///C:/Users/tu-usuario/schnusky-shader-dock/index.html
    ```
 4. La primera vez pide host, puerto y contraseña. Con **Recordar** marcado se guardan en el dock y la siguiente vez conecta solo. El engrane permite cambiarlos u olvidarlos.
 
@@ -89,7 +89,7 @@ Falta probarlos en una Mac; si algo se ve distinto ahí, abre un issue.
 
 ## English
 
-A dock for **OBS Studio** that finds the shader filters from my repos (obs-loving-spies, obs-retro-tv, obs-kr36, obs-liquid-glass, obs-modern-tv) in all your scenes and sources (or only in the live scene), and gives you controls for each one without opening the filter's properties.
+A dock for **OBS Studio** that finds the shader filters from my repos (schnusky-loving-spies, schnusky-retro-tv, schnusky-kr36, schnusky-liquid-glass, schnusky-modern-tv) in all your scenes and sources (or only in the live scene), and gives you controls for each one without opening the filter's properties.
 
 > **Prefer a plugin?** [Shader Dock](https://github.com/hjmeneses/shader-dock) is the native version of this dock: it installs as a plugin, needs no WebSocket or password, takes its colours from the OBS theme and also drives [3D Effect 2](https://github.com/hjmeneses/obs-3d-effect), BFX 3D Rotation and [Light Trace](https://github.com/hjmeneses/light-trace). This browser dock keeps working and reads the same shader list.
 
@@ -124,7 +124,7 @@ Two tabs: **Effects** (sequences and continuous effects) and **Geometry** (3D Ef
 2. Download or clone this repo.
 3. **View → Docks → Custom Browser Docks**. Give it a name and paste the path to `index.html` as the URL:
    ```
-   file:///C:/Users/your-user/obs-shader-dock/index.html
+   file:///C:/Users/your-user/schnusky-shader-dock/index.html
    ```
 4. The first time it asks for host, port and password. With **Remember in this dock** checked they are saved in the dock and next time it connects by itself. The gear lets you change or forget them.
 
