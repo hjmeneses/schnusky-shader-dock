@@ -9,6 +9,8 @@
 //               has Progress and Loop: the dock shows Play / Start / End and a progress bar
 //   continuous  corre solo: el dock da encender / apagar  ·  runs on its own: on / off switch
 //   stinger     transición: el dock no lo muestra  ·  transition: not listed
+//   notch       notch / isla con estados y resortes: el dock da los estados y los atajos
+//               notch / island with states and springs: the dock gives the states and hotkeys
 //   corners     esquinas tl/tr/br/bl: el dock da un pad con anclas para arrastrar
 //               tl/tr/br/bl corners: the dock shows a pad with draggable anchors
 //
@@ -50,4 +52,6 @@ window.SHADER_MANIFEST = [
   { repo: 'jjanamorphic-lens', label: 'JJAnamorphic Lens (plugin)', label_en: 'JJAnamorphic Lens (plugin)', type: 'sequence', duration: 4, kinds: ['jjanamorphic_lens_filter'] },
 
   { repo: 'obs-shader-dock', label: 'Perspectiva', label_en: 'Perspective', type: 'corners', files: ['perspectiva.shader', 'perspective.shader'] },
+
+  { repo: 'schnusky-notch', label: 'Notch / isla', label_en: 'Notch / island', type: 'notch', files: ['notch.shader'] },
 ];
