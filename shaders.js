@@ -54,4 +54,12 @@ window.SHADER_MANIFEST = [
   { repo: 'obs-shader-dock', label: 'Perspectiva', label_en: 'Perspective', type: 'corners', files: ['perspectiva.shader', 'perspective.shader'] },
 
   { repo: 'schnusky-notch', label: 'Notch / isla', label_en: 'Notch / island', type: 'notch', files: ['notch.shader'] },
+
+  { repo: 'schnusky-depth', label: 'Lluvia con profundidad', label_en: 'Depth rain', type: 'continuous', files: ['lluvia-profundidad.shader'] },
+
+  { repo: 'schnusky-depth-engine', label: 'Profundidad automática (plugin)', label_en: 'Automatic depth (plugin)', type: 'continuous', kinds: ['schnusky_depth_engine'] },
+
+  { repo: 'schnusky-fx', label: 'Schnusky FX (plugin)', label_en: 'Schnusky FX (plugin)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
+  { repo: 'schnusky-fx', label: 'Bokeh óptico (Schnusky FX)', label_en: 'Optical bokeh (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
+  { repo: 'schnusky-fx', label: 'Halación de película (Schnusky FX)', label_en: 'Film halation (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
 ];
