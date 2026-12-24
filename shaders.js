@@ -62,6 +62,7 @@ window.SHADER_MANIFEST = [
   { repo: 'schnusky-fx', label: 'Schnusky FX (plugin)', label_en: 'Schnusky FX (plugin)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
   { repo: 'schnusky-fx', label: 'Bokeh óptico (Schnusky FX)', label_en: 'Optical bokeh (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
   { repo: 'schnusky-fx', label: 'Halación de película (Schnusky FX)', label_en: 'Film halation (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
+  { repo: 'schnusky-fx', label: 'Tele de tubo (Schnusky FX)', label_en: 'CRT television (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
 
   { repo: 'schnusky-loupe', label: 'Lupa (plugin)', label_en: 'Loupe (plugin)', type: 'continuous', kinds: ['schnusky_loupe_filter'] },
 
