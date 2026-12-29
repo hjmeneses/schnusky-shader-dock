@@ -65,6 +65,7 @@ window.SHADER_MANIFEST = [
   { repo: 'schnusky-fx', label: 'Tele de tubo (Schnusky FX)', label_en: 'CRT television (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
   { repo: 'schnusky-fx', label: 'Lluvia digital (Schnusky FX)', label_en: 'Digital rain (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
   { repo: 'schnusky-fx', label: 'Títulos voladores (Schnusky FX)', label_en: 'Flying titles (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
+  { repo: 'schnusky-fx', label: 'Suelo mojado (Schnusky FX)', label_en: 'Wet floor (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
 
   { repo: 'schnusky-loupe', label: 'Lupa (plugin)', label_en: 'Loupe (plugin)', type: 'continuous', kinds: ['schnusky_loupe_filter'] },
 
