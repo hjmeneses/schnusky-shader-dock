@@ -44,11 +44,16 @@
 
   // ------------------------------------------------------------------ manifiesto
   const byFile = new Map();
-  const byKind = new Map();   // filtros nativos (plugins), por su tipo
+  const byKind = new Map();   // filtros nativos (plugins), por su tipo: una lista de entradas
   for (const entry of window.SHADER_MANIFEST || []) {
     for (const f of entry.files || []) byFile.set(f.toLowerCase(), entry);
-    for (const k of entry.kinds || []) byKind.set(k, entry);
+    for (const k of entry.kinds || []) byKind.set(k, [...(byKind.get(k) || []), entry]);
   }
+  // Un filtro puede tener varios efectos (packs): primero la entrada de ese pack; si no hay, la de reserva
+  const nativeEntry = (kind, pack) => {
+    const list = byKind.get(kind) || [];
+    return list.find((e) => pack && e.packs?.includes(pack)) || list.find((e) => !e.packs) || null;
+  };
   const baseName = (path) => (path || '').split(/[\\/]/).pop().toLowerCase();
 
   // ------------------------------------------------------------------ estado de conexión
@@ -171,6 +176,7 @@
     $('f-pass').value = '';
     $('f-error').textContent = t('forgotten');
   });
+  $('f-cancel').addEventListener('click', () => $('dlg').close());
   $('btn-settings').addEventListener('click', () => openDialog());
   $('btn-refresh').addEventListener('click', () => { if (ws.connected) refresh(); else connect(currentConfig(), false); });
 
@@ -210,7 +216,7 @@
         ws.call('GetInputList'),
         ws.call('GetGroupList').catch(() => ({ groups: [] })),
       ]);
-      sceneNames = scenes.scenes.toReversed().map((s) => s.sceneName);   // en el orden de OBS
+      sceneNames = scenes.scenes.map((s) => s.sceneName).reverse();   // en el orden de OBS
       groupNames = groups.groups || [];
       live.program = scenes.currentProgramSceneName || null;
       live.preview = scenes.currentPreviewSceneName || null;   // null si el modo estudio está apagado
@@ -244,9 +250,9 @@
           next.push(FX3D.item(sourceName, f));
           continue;
         }
-        const native = byKind.get(f.filterKind) || null;
-        if (!native && !String(f.filterKind).startsWith('shader_filter')) continue;
         const s = f.filterSettings || {};
+        const native = nativeEntry(f.filterKind, s.pack);
+        if (!native && !String(f.filterKind).startsWith('shader_filter')) continue;
         const file = !native && s.from_file ? baseName(s.shader_file_name) : '';
         const entry = native || (file ? byFile.get(file) : null);
         if (entry && entry.type === 'stinger') continue;
@@ -372,7 +378,7 @@
     const geoList = forTab(true);
     updateCounts(fxList.length, geoList.length);
     // La escena en vivo primero, luego la de vista previa (sort es estable: lo demás no cambia de orden)
-    const visible = (tab === 'geo' ? geoList : fxList).toSorted((a, b) => rank(a) - rank(b));
+    const visible = [...(tab === 'geo' ? geoList : fxList)].sort((a, b) => rank(a) - rank(b));
     // La marca solo sirve si distingue algo: si todo lo visible está al aire, no se pone
     const mark = !visible.every((i) => rank(i) === 0);
     if (!visible.length) {

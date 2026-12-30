@@ -9,8 +9,8 @@
 //               has Progress and Loop: the dock shows Play / Start / End and a progress bar
 //   continuous  corre solo: el dock da encender / apagar  ·  runs on its own: on / off switch
 //   stinger     transición: el dock no lo muestra  ·  transition: not listed
-//   notch       notch / isla con estados y resortes: el dock da los estados y los atajos
-//               notch / island with states and springs: the dock gives the states and hotkeys
+//   notch       notch / isla con estados y resortes: los estados y los atajos solo están en Shader Dock (plugin)
+//               notch / island with states and springs: states and hotkeys are only in Shader Dock (plugin)
 //   corners     esquinas tl/tr/br/bl: el dock da un pad con anclas para arrastrar
 //               tl/tr/br/bl corners: the dock shows a pad with draggable anchors
 //
@@ -18,6 +18,10 @@
 // defecto del shader, por si el filtro no lo tiene guardado en sus ajustes.
 // "kinds" reconoce filtros nativos (plugins) por su tipo de filtro, en lugar de un archivo;
 // deben usar los mismos ajustes: progress (0..100), auto_play y duration.
+// "packs" distingue los efectos de un mismo filtro por su ajuste "pack"; la entrada sin packs es
+// la de reserva.
+// "packs" tells apart the effects of one filter by its "pack" setting; the entry without packs is
+// the fallback.
 window.SHADER_MANIFEST = [
   { repo: 'obs-loving-spies', label: 'Cañón', label_en: 'Gun barrel', type: 'sequence', duration: 10, files: ['canon.shader', 'gun-barrel.shader'] },
   { repo: 'obs-loving-spies', label: 'Sangre', label_en: 'Blood', type: 'sequence', duration: 4, files: ['sangre.shader', 'blood.shader'] },
@@ -60,12 +64,12 @@ window.SHADER_MANIFEST = [
   { repo: 'schnusky-depth-engine', label: 'Profundidad automática (plugin)', label_en: 'Automatic depth (plugin)', type: 'continuous', kinds: ['schnusky_depth_engine'] },
 
   { repo: 'schnusky-fx', label: 'Schnusky FX (plugin)', label_en: 'Schnusky FX (plugin)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
-  { repo: 'schnusky-fx', label: 'Bokeh óptico (Schnusky FX)', label_en: 'Optical bokeh (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
-  { repo: 'schnusky-fx', label: 'Halación de película (Schnusky FX)', label_en: 'Film halation (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
-  { repo: 'schnusky-fx', label: 'Tele de tubo (Schnusky FX)', label_en: 'CRT television (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
-  { repo: 'schnusky-fx', label: 'Lluvia digital (Schnusky FX)', label_en: 'Digital rain (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
-  { repo: 'schnusky-fx', label: 'Títulos voladores (Schnusky FX)', label_en: 'Flying titles (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
-  { repo: 'schnusky-fx', label: 'Suelo mojado (Schnusky FX)', label_en: 'Wet floor (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'] },
+  { repo: 'schnusky-fx', label: 'Bokeh óptico (Schnusky FX)', label_en: 'Optical bokeh (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'], packs: ['optical-bokeh'] },
+  { repo: 'schnusky-fx', label: 'Halación de película (Schnusky FX)', label_en: 'Film halation (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'], packs: ['film-halation'] },
+  { repo: 'schnusky-fx', label: 'Tele de tubo (Schnusky FX)', label_en: 'CRT television (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'], packs: ['crt-tube'] },
+  { repo: 'schnusky-fx', label: 'Lluvia digital (Schnusky FX)', label_en: 'Digital rain (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'], packs: ['digital-rain'] },
+  { repo: 'schnusky-fx', label: 'Títulos voladores (Schnusky FX)', label_en: 'Flying titles (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'], packs: ['flying-titles'] },
+  { repo: 'schnusky-fx', label: 'Suelo mojado (Schnusky FX)', label_en: 'Wet floor (Schnusky FX)', type: 'continuous', kinds: ['schnusky_fx_filter'], packs: ['wet-floor'] },
 
   { repo: 'schnusky-loupe', label: 'Lupa (plugin)', label_en: 'Loupe (plugin)', type: 'continuous', kinds: ['schnusky_loupe_filter'] },
 

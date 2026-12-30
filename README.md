@@ -2,7 +2,7 @@
 
 *A browser dock for OBS that finds your shader filters and gives each one play / start / end controls.*
 
-Dock para **OBS Studio** que encuentra los filtros de shader de mis repos (schnusky-loving-spies, schnusky-retro-tv, schnusky-kr36, schnusky-liquid-glass, schnusky-modern-tv) en todas tus escenas y fuentes (o solo en la escena en vivo), y te da controles para cada uno sin abrir las propiedades del filtro.
+Dock para **OBS Studio** que encuentra los filtros de shader de mis repos (schnusky-loving-spies, schnusky-retro-tv, schnusky-kr36, schnusky-liquid-glass, schnusky-modern-tv, schnusky-notch, schnusky-depth) y los de mis plugins en todas tus escenas y fuentes (o solo en la escena en vivo), y te da controles para cada uno sin abrir las propiedades del filtro.
 
 > **¿Prefieres un plugin?** [Shader Dock](https://github.com/hjmeneses/shader-dock) es la versión nativa de este dock: se instala como plugin, no necesita WebSocket ni contraseña, toma los colores del tema de OBS y además controla [3D Effect 2](https://github.com/hjmeneses/obs-3d-effect), BFX 3D Rotation y [Light Trace](https://github.com/hjmeneses/light-trace). Este dock de navegador sigue funcionando y lee la misma lista de shaders.
 
@@ -20,7 +20,9 @@ Dos pestañas: **Efectos** (secuencias y efectos continuos) y **Geometría** (3D
   - ▶ **Iniciar**: apaga el bucle y corre la secuencia una vez, en la duración del filtro. El mismo botón la detiene.
   - ⏮ **Al principio** y ⏭ **Al final**: llevan el Progreso a 0 o a 100.
   - Una barra para mover el Progreso a mano, y la casilla **Bucle**.
-- **Efectos continuos** (liquid glass, glitch, Gargantúa, lluvia digital, caja de voz, títulos con siluetas): interruptor para encender y apagar.
+- **Efectos continuos** (liquid glass, glitch, Gargantúa, lluvia digital, lluvia con profundidad, caja de voz, títulos con siluetas): interruptor para encender y apagar.
+- **Plugins**: también salen, con su interruptor, los filtros de [Schnusky FX](https://github.com/hjmeneses/schnusky-fx) (cada uno con el nombre de su efecto), la profundidad automática de [Schnusky Depth Engine](https://github.com/hjmeneses/schnusky-depth-engine), [Live Glass](https://github.com/hjmeneses/live-glass) y [Schnusky Loupe](https://github.com/hjmeneses/schnusky-loupe). [JJAnamorphic Lens](https://github.com/hjmeneses/jjanamorphic-lens) y Light Trace salen como secuencias.
+- **Notch / isla** ([schnusky-notch](https://github.com/hjmeneses/schnusky-notch)): aquí solo se enciende y se apaga. Los estados, los resortes y los atajos están en el plugin Shader Dock.
 - **Transiciones** (emblema, y las transiciones de sangre y de hongo): no aparecen, porque son stingers y no filtros.
 - **3D Effect** (el filtro [3D Effect](https://github.com/exeldro/obs-3d-effect) de Exeldro): un pad para girarlo con el mouse. El pad muestra la imagen de la fuente tal como sale al aire, ya girada, y se actualiza mientras arrastras; la tarjeta chica de la esquina indica la orientación.
   - Arrastrar gira en X/Y; con **Shift** gira en Z; con **Ctrl** lo mueve; la rueda lo acerca o aleja (posición Z).
@@ -89,7 +91,7 @@ Falta probarlos en una Mac; si algo se ve distinto ahí, abre un issue.
 
 ## English
 
-A dock for **OBS Studio** that finds the shader filters from my repos (schnusky-loving-spies, schnusky-retro-tv, schnusky-kr36, schnusky-liquid-glass, schnusky-modern-tv) in all your scenes and sources (or only in the live scene), and gives you controls for each one without opening the filter's properties.
+A dock for **OBS Studio** that finds the shader filters from my repos (schnusky-loving-spies, schnusky-retro-tv, schnusky-kr36, schnusky-liquid-glass, schnusky-modern-tv, schnusky-notch, schnusky-depth) and those of my plugins in all your scenes and sources (or only in the live scene), and gives you controls for each one without opening the filter's properties.
 
 > **Prefer a plugin?** [Shader Dock](https://github.com/hjmeneses/shader-dock) is the native version of this dock: it installs as a plugin, needs no WebSocket or password, takes its colours from the OBS theme and also drives [3D Effect 2](https://github.com/hjmeneses/obs-3d-effect), BFX 3D Rotation and [Light Trace](https://github.com/hjmeneses/light-trace). This browser dock keeps working and reads the same shader list.
 
@@ -101,7 +103,9 @@ Two tabs: **Effects** (sequences and continuous effects) and **Geometry** (3D Ef
   - ▶ **Play**: turns the loop off and runs the sequence once, over the filter's duration. The same button stops it.
   - ⏮ **Go to start** and ⏭ **Go to end**: take the Progress to 0 or 100.
   - A bar to move the Progress by hand, and the **Loop** box.
-- **Continuous effects** (liquid glass, glitch, Gargantua, digital rain, voice box, silhouette titles): a switch to turn them on and off.
+- **Continuous effects** (liquid glass, glitch, Gargantua, digital rain, depth rain, voice box, silhouette titles): a switch to turn them on and off.
+- **Plugins**: the filters of [Schnusky FX](https://github.com/hjmeneses/schnusky-fx) (each one with the name of its effect), the automatic depth of [Schnusky Depth Engine](https://github.com/hjmeneses/schnusky-depth-engine), [Live Glass](https://github.com/hjmeneses/live-glass) and [Schnusky Loupe](https://github.com/hjmeneses/schnusky-loupe) are listed too, with their switch. [JJAnamorphic Lens](https://github.com/hjmeneses/jjanamorphic-lens) and Light Trace are listed as sequences.
+- **Notch / island** ([schnusky-notch](https://github.com/hjmeneses/schnusky-notch)): here it only turns on and off. The states, springs and hotkeys are in the Shader Dock plugin.
 - **Transitions** (emblem, blood and fungus transitions): not listed, because they are stingers, not filters.
 - **3D Effect** (Exeldro's [3D Effect](https://github.com/exeldro/obs-3d-effect) filter): a pad to rotate it with the mouse. The pad shows the source image as it goes on air, already rotated, and updates while you drag; the small card in the corner shows the orientation.
   - Dragging rotates on X/Y; with **Shift** it rotates on Z; with **Ctrl** it moves; the wheel brings it closer or farther (Z position).
