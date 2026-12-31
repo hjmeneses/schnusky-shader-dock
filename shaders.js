@@ -85,6 +85,8 @@ window.SHADER_MANIFEST = [
 
   { repo: 'schnusky-jxl', label: 'Imagen JPEG XL (plugin)', label_en: 'JPEG XL image (plugin)', type: 'continuous', kinds: ['schnusky_jxl_source'] },
 
+  { repo: 'schnusky-animated-image', label: 'Imagen animada (plugin)', label_en: 'Animated image (plugin)', type: 'continuous', kinds: ['schnusky_animated_image'] },
+
   { repo: 'schnusky-natural-pitch', label: 'Natural Pitch (voz)', label_en: 'Natural Pitch (voice)', type: 'continuous', kinds: ['schnusky_natural_pitch_filter'] },
 
   { repo: 'schnusky-perfect-pitch', label: 'Perfect Pitch (voz)', label_en: 'Perfect Pitch (voice)', type: 'continuous', kinds: ['schnusky_perfect_pitch_filter'] },
